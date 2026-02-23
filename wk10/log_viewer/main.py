@@ -1,12 +1,13 @@
+import sys
 from PySide6.QtWidgets import QApplication
-from services.file_source import FileLogSource
-from services.mock_source import MockLogSource
-from ui.main_window import MainWindow
+from csv_log_source import CsvLogSource
+from log_viewer.ui.main_window import MainWindow
 
 if __name__ == "__main__":
-    app = QApplication([])
-    log = MockLogSource()
-    log = FileLogSource("logs/voters.log")
-    viewer = MainWindow(log)
-    viewer.show()
-    app.exec()
+    app = QApplication(sys.argv)
+    
+    source = CsvLogSource("challenge/voters.csv")
+    
+    window = MainWindow(source)
+    window.show()
+    sys.exit(app.exec())
